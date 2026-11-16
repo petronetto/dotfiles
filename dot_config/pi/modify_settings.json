@@ -7,12 +7,20 @@
   "enableInstallTelemetry": false,
   "theme": "dark",
   "defaultProjectTrust": "always",
-  "httpIdleTimeoutMs": 0,
+  "httpIdleTimeoutMs": 300000,
   "tuiMode": "regular",
   "packages": [
     "npm:pi-subagents",
     "npm:pi-web-access"
   ],
+  "subagents": {
+    "defaultInheritGlobalContext": true,
+    "agentOverrides": {
+      "worker": {
+        "inheritSkills": true
+      }
+    }
+  },
   "warnings": {
     "anthropicExtraUsage": false
   },
@@ -20,7 +28,7 @@
     "enabled": true,
     "maxRetries": 3,
     "provider": {
-      "timeoutMs": 1800000,
+      "timeoutMs": 300000,
       "maxRetryDelayMs": 60000
     }
   },

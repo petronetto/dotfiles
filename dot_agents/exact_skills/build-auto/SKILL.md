@@ -41,6 +41,14 @@ Inspect git, relevant diffs, and existing worktrees for partial work. Preserve
 it as the builder's starting point, not contamination to discard. Do not
 include unrelated user edits. Re-derive context every run, not from memory.
 
+Before dispatch, distinguish retained deliverables, disposable verification,
+and forbidden additions from the artifacts and latest user instructions.
+Include these and all user corrections in every child brief and retry.
+Supply absolute paths or contents for required skills and references; do not
+assume a fresh child inherits the parent's catalog or conversation. Verify
+that the selected role has the tools needed for its assigned checks. A role
+without execution tools cannot attest that it independently ran tests.
+
 ### 2. Schedule task groups
 
 Read each plain `Depends:` line. Dependencies must exist and be acyclic.
@@ -85,9 +93,10 @@ For each group, allow at most **3 build-to-review cycles**:
    no fixes, file edits, `--fix`, or `--comment`.
 3. Accept only a first-line `VERDICT: APPROVE` or
    `VERDICT: CHANGES_REQUESTED`. Missing or malformed approval is not approval.
-   The reviewer must confirm new/changed behavior has a test that failed
-   before and passes after, passing tests and linters, runtime evidence,
-   scope, and the full Definition of Done.
+   The reviewer must confirm meaningful regression evidence for new/changed
+   behavior, subject to explicit project restrictions on new tests, passing
+   applicable checks, runtime evidence, scope, and the full Definition of Done.
+   Use delivery review; optional redesigns do not block the task group.
 4. For changes requested or a builder blocker, send findings to a new builder
    if cycles remain, then use a new reviewer. After cycle 3, keep the group
    unresolved in memory, do not commit it as complete, and skip its dependents.
@@ -96,7 +105,15 @@ For each group, allow at most **3 build-to-review cycles**:
 Keep the orchestrator context small: group progress, current verdict/findings,
 commit IDs, and blockers, not full diffs or logs. Children receive only the
 current group's context and applicable standards, not the orchestrator's
-history or other groups' details. Do not write a review log. Verdicts appear
+history or other groups' details. Keep command waits bounded. Long checks
+must have a background job or tmux identity, log, exit status, and stop
+mechanism. Inspect reported attention or lack of progress before retrying;
+do not kill an active build solely because it is quiet. Handle supervisor
+questions through the child decision channel, not a UI-only tool. An
+unresolved material decision blocks the affected group under this workflow;
+it is not authorization to guess.
+
+Do not write a review log. Verdicts appear
 only in the final report, not in artifacts or progress announcements.
 
 ### 4. Commit and integrate an approved group
@@ -169,8 +186,9 @@ worktrees and suggested follow-up. Do not save a review log or blocked state.
 
 - Builder and reviewer always run in fresh sub-agents, never inline.
 - Reviewer-only judgment is essential. Passing tests alone are not approval.
-- No group advances with missing or failing tests, a missing Definition of
-  Done check, or scope beyond its task group.
+- No group advances with missing or failing applicable checks, a missing
+  Definition of Done check, or scope beyond its task group. Apply explicit
+  project restrictions on new tests and report verification limits.
 - Apply code-quality and reuse guidance in both builder and reviewer contexts.
 - Preserve existing behavior unless the artifacts require a change. Never
   invent requirements, narrow behavior to pass, or discard unrequested work.

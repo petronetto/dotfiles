@@ -89,6 +89,37 @@ chezmoi add <file>      # Add file to chezmoi
 chezmoi forget <file>   # Remove from chezmoi management
 ```
 
+## AI Configuration
+
+Shared instructions and references live in `dot_agents/`. Custom skills live
+in `dot_agents/exact_skills/`. Pi settings, agent roles, and extensions live in
+`dot_config/pi/`. Edit these source files, not their deployed copies.
+
+Review deployment with `chezmoi diff` before applying. After an explicitly
+authorized deployment, run `/reload` in Pi or start a fresh session. Start new
+children to verify changed inheritance and roles; existing children keep their
+launch configuration. Source edits alone do not update a running session.
+
+For a restricted source-inspection session:
+
+```sh
+pi --no-extensions --tools read,grep,find,ls
+```
+
+This disables extensions and gives the model only file-reading and search
+tools, with no shell, file-editing, or delegation tools. It is not an OS sandbox
+and does not prevent Pi from writing its own session data. Runtime checks that
+need a shell require a separate, explicitly authorized session.
+
+Pi children inherit global rules, and workers can discover skills. The custom
+reviewer can run bounded verification commands but must not edit source; its
+Bash access is not a hard read-only boundary. Provider requests have a
+five-minute timeout. Child tool calls have a ten-minute backstop; long builds
+must run as managed background jobs. Async single-agent runs request a
+checkpoint five minutes before their deadline. Wait-tool windows return after
+one minute without cancelling the work. These controls do not impose a default
+Bash timeout on the main session or provide an idle-process watchdog.
+
 ## Security
 
 Chezmoi uses a **whitelist approach** - only files you explicitly add are managed.

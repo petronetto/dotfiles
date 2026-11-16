@@ -65,7 +65,9 @@ README, wrappers, and CI. Do not guess defaults.
 Load `../../references/code-quality.md`, `reuse-checklist.md`,
 `uncertainty-protocol.md`, `question-format.md`, and `definition-of-done.md`.
 Use the `test` skill for behavior changes and bug fixes. Apply its failing-test
-first discipline, Arrange-Act-Assert, and external test doubles.
+first discipline, Arrange-Act-Assert, and external test doubles, subject to
+explicit project restrictions on creating tests. Separate retained deliverables,
+disposable verification, and forbidden additions before implementing.
 
 Show the schema, "N/M tasks complete", remaining groups, dependencies, and
 current apply instruction. Resume at the first group with unchecked tasks.
@@ -87,9 +89,11 @@ cleanup or silently reduce specified behavior.
 
 For each task:
 
-- Make the minimal scoped change and run its checks. For new or changed
-  behavior, prove a test failed before and passes after. Reproduce bugs in
-  tests before fixing them. Do not defer tests until the last group.
+- Make the minimal scoped change and run its checks. Where new tests are
+  permitted, prove meaningful failure-before and pass-after behavior. Reproduce
+  bugs before fixing them. Honor project test restrictions and report the
+  allowed checks and verification limits. Do not retain disposable diagnostics
+  as scripts or test harnesses, or defer applicable checks until the last group.
 - Before a checkbox edit, re-read its `sourcePath` through the adapter and
   confirm the line and description still match. Refresh the view on drift.
 - Mark only fully implemented and verified tasks complete at their exact
@@ -111,9 +115,11 @@ next group before that approval. Checked tasks alone do not satisfy this gate.
 
 If modifications are requested, implement them in small working chunks,
 repeat checks, and stop again. Keep decisions in the conversation; no extra
-review or decision files. Follow the uncertainty protocol: unclear approval,
-failing or skipped checks, unexpected diffs, and unclear scope require a
-focused question. Silence is not approval.
+review or decision files. Follow the uncertainty protocol: investigate
+technical unknowns within a bounded effort; pause affected work for material
+scope or authorization decisions. Failing or missing applicable checks block
+completion. Optional improvements do not expand the group. Silence is not
+approval.
 
 With unambiguous approval to commit this group, stage only that group's files
 and inspect the staged diff. Use the project's commit style and no co-author

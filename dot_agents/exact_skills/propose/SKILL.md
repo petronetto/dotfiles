@@ -34,7 +34,9 @@ When the user is ready to implement, they must start the apply workflow explicit
 
    From their description, derive a kebab-case name (e.g., "add user authentication" becomes `add-user-auth`).
 
-   **IMPORTANT**: Do NOT proceed without understanding what the user wants to build.
+   **IMPORTANT**: Do NOT proceed without understanding what the user wants to build. If the latest message asks for an explanation, answer it before creating or updating artifacts. Invoking this skill does not authorize editing the skill itself.
+
+   Distinguish retained deliverables, disposable verification, and forbidden additions in the proposal's existing scope and non-goal sections. Carry these constraints into the design and tasks. A temporary comparison or diagnostic command is not authorization for a script, test harness, dependency, or public interface.
 
    If the request contains ambiguity that would materially affect scope, externally observable behavior, compatibility, or acceptance criteria, ask the user before creating the change. For minor details, make a reasonable assumption and record it in the planning artifacts.
 
@@ -50,10 +52,9 @@ When the user is ready to implement, they must start the apply workflow explicit
    - [clean-code.md](../../references/clean-code.md): naming, function responsibilities, structure, and error handling when planning code changes
    - [code-quality.md](../../references/code-quality.md): simplification, module depth, interfaces, and seam discipline when choosing the approach
    - [SOLID.md](../../references/SOLID.md): class or module responsibilities, interfaces, substitution, and dependency direction when those design decisions are involved
-   - [writing-tests.md](../../references/writing-tests.md): behavior, application flows, existing coverage, and distinct risks when defining acceptance scenarios and verification
    - [writing-comments.md](../../references/writing-comments.md): whether comments or interface documentation are necessary, and which nearby comments a code change could invalidate
 
-   Apply these as design constraints, not extra artifact templates or permission to implement. Use the detailed testing and comment references to interpret the shorter rules in the general references. Do not force classes, abstractions, tests, or comments into changes that do not need them.
+   Apply these as design constraints, not extra artifact templates or permission to implement. Use the detailed comment reference to interpret the shorter rules in the general references. Do not force classes, abstractions, tests, or comments into changes that do not need them.
 
 3. **Determine the workflow schema**
 

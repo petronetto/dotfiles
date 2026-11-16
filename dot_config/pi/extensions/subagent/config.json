@@ -1,5 +1,10 @@
 {
   "artifactDir": "session",
+  "toolTimeoutMs": 600000,
+  "checkpointBeforeDeadlineMs": 300000,
+  "waitTool": {
+    "defaultTimeoutMs": 60000
+  },
   "missions": {
     "directory": "~/.config/pi/subagents/missions"
   },

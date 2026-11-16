@@ -21,7 +21,7 @@ Apply this to every change before declaring it done.
 ### Correctness
 - [ ] All acceptance criteria for the task are met
 - [ ] Code runs and behaves as intended, verified at runtime, not just compiled or typechecked
-- [ ] New behavior is covered by tests that fail without the change and pass with it
+- [ ] New behavior has meaningful failure-before/pass-after tests, subject to explicit project restrictions on creating tests; permitted alternative checks and remaining limits are reported
 - [ ] Existing tests still pass; no regressions introduced
 - [ ] Edge cases and error paths are handled, not just the happy path
 
@@ -29,7 +29,7 @@ Apply this to every change before declaring it done.
 - [ ] Code reveals intent through naming and structure; no comments needed to explain *what* it does
 - [ ] No duplicated business logic
 - [ ] No dead code, debug output, or commented-out blocks left behind
-- [ ] Changes are scoped to the task; no unrelated refactors snuck in
+- [ ] Changes are scoped to the task; no unrelated refactors or unrequested permanent verification tools were added
 - [ ] Linting and formatting pass
 
 The depth behind these items lives in the `review` skill and `reuse-checklist.md` (reducing complexity without changing behavior).
@@ -55,7 +55,7 @@ The depth behind these items lives in the `review` skill and `reuse-checklist.md
 - **Per task**: confirm the Correctness and Quality sections before checking the task off.
 - **Per feature**: confirm Integration and Documentation before considering the feature complete.
 
-Tailor the list to the project once, then reuse it unchanged. A Definition of Done that is renegotiated every sprint is not a Definition of Done.
+Tailor the list to the project once, then reuse it unchanged. Apply explicit project restrictions and justify inapplicable checks without weakening required behavior. A restriction on creating tests does not prove behavior or excuse a failing existing check.
 
 ## Red flags
 

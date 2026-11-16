@@ -5,7 +5,13 @@ description: Run a strict maintainability review of the current diff and label f
 
 # Review
 
-Review implementation quality and codebase health, not just correctness. Be **ambitious**: hunt for the "code judo" move that deletes complexity rather than rearranges it. And don't confine yourself to the diff — the best fix is often a file the diff didn't touch: a module to extend, a caller left inconsistent, a layer up that shrinks the whole change. Say so when it does.
+Review implementation quality, not just correctness. Prefer changes that delete complexity rather than rearrange it. Review is read-only: do not implement findings or change files.
+
+## Scope
+
+Use **delivery review** by default: judge the named diff or task group against its contract. Inspect unchanged callers and dependencies to establish impact, but block only on defects made reachable by the change, required behavior, or unjustified complexity introduced by it. A smaller remedy may be outside the diff; it must address a concrete current finding.
+
+Use **architecture review** only when explicitly requested. Broader simplifications and pre-existing debt may be reported in delivery review as optional FYI findings, not mandatory redesigns. Do not add work merely to satisfy a preferred pattern or file-size threshold.
 
 ## Core Prompt
 
@@ -17,11 +23,11 @@ Review implementation quality and codebase health, not just correctness. Be **am
 
 ## Standards
 
-1. **Code judo first.** One usually exists. Prefer it over any lesser cleanup.
-2. **Diff isn't the boundary.** Files outside it are in scope — often the highest-value finding.
-3. **1000-line ceiling.** Crossing it is a smell by default; extract instead.
+1. **Simplify the change.** Prefer a demonstrated reduction in complexity over extra layers or speculative abstractions.
+2. **Inspect beyond the diff; keep findings scoped.** Tie required remedies to the current contract or regression.
+3. **File size is a signal.** Explain the actual cohesion or maintenance risk; line count alone does not block approval.
 4. **No spaghetti.** Ad-hoc conditionals dropped into unrelated flows are a design problem, not a nit.
-5. **Design over "it works."** Same behavior, cleaner structure beats messy-but-working.
+5. **Correctness and maintainability.** Require clear design for the delivered behavior without turning a scoped change into an unrelated rewrite.
 6. **Boring beats magic.** Distrust generic mechanisms and thin/pass-through wrappers.
 7. **Clean boundaries.** Question casts, `any`, optionality where a clearer type could exist.
 8. **Canonical layer.** Feature logic stays out of shared paths; reuse existing helpers.
@@ -36,7 +42,7 @@ From `../../references/code-quality.md`: **depth** (interface hides implementati
 
 ## Design Patterns
 
-Look for places where these patterns would simplify the code:
+Consider these patterns only when they reduce demonstrated complexity in scope. Their absence is not a finding:
 - Factory: Centralize object creation so callers don't depend on concrete classes.
 - Builder: Construct complex objects step by step instead of using long or optional-heavy constructors.
 - Adapter: Wrap an incompatible interface so it fits the one your code expects.
@@ -49,8 +55,8 @@ Follow the guidelines for writing testing: `../../references/writing-tests.md`
 
 ## Flag Aggressively
 
-- cleaner reframing available
-- files past 1000 lines
+- unjustified complexity introduced by the change
+- large files with a concrete cohesion or maintenance regression
 - conditionals bolted onto unrelated paths
 - feature logic leaking into shared modules
 - thin/identity wrappers
@@ -89,13 +95,15 @@ Label every finding so the author knows what is mandatory versus optional. Lead 
 | Label | Meaning | Author action |
 | --- | --- | --- |
 | **Critical:** | Blocks merge: data loss, security hole, broken functionality | Must fix before merge |
-| *(no label)* | Required change | Must address before merge |
+| **Required:** | Concrete contract, correctness, or maintainability defect in scope | Must address before merge |
 | **Nit:** | Minor, optional (style or format) | May ignore |
 | **FYI** | Informational only | No action |
 
 ## Approval Bar
 
-Block on: unjustified structural regression, a visible code-judo path left untaken, files crossing 1000 lines, ad-hoc branching, scattered feature checks, unnecessary wrapper/cast churn, canonical-helper duplication, an obvious decomposition left undone, an Always / Ask first / Never boundary (charter or PRD) crossed without approval. Don't approve on "behavior seems correct" alone.
+Block on evidence-backed Critical or Required findings in the selected scope: broken required behavior, security or data-loss risk, unjustified structural regression, unnecessary deliverables, or an authorization boundary crossed. Explain how each finding violates the contract or introduces a concrete risk. Optional redesigns, unrelated pre-existing debt, and line counts alone do not block delivery review. Don't approve on "behavior seems correct" alone.
+
+Run safe, applicable checks when tools permit. Report source inspection separately from executed verification. If required evidence cannot be obtained with the available tools, name the missing check and ask the supervisor or return a blocker. Never claim a test ran merely because the builder reported it.
 
 ## Rationalizations
 
@@ -114,17 +122,17 @@ Block on: unjustified structural regression, a visible code-judo path left untak
 - A review that only checks whether tests pass.
 - An "LGTM" with no evidence of review.
 - A refactor that moves code without shrinking the concepts a reader must hold.
-- A change that grows an already-large file instead of decomposing it.
+- A finding that demands decomposition based only on file size or preference.
 - Findings with no severity label, so the author can't tell what's required.
 - Proposing "add a comment" as the fix for illegible code instead of restructuring it.
 - A comment citing context not present in the repo.
-- Accepting "I'll fix it later" without a tracked follow-up.
+- Treating an unresolved Critical or Required finding as an optional follow-up.
 
 ## Verification
 
 Before approving, confirm:
 - [ ] All **Critical** and required findings are resolved, or explicitly deferred with a tracked reason.
 - [ ] Always / Ask first / Never boundaries from the charter or PRD were checked when present; crossings are a required finding, not a Nit.
-- [ ] Where a code-judo path existed, the change reduced rather than relocated complexity.
+- [ ] New abstractions and tests earn their maintenance cost; temporary verification did not become an unrequested deliverable.
 - [ ] Tests pass, the build is clean, and the verification story is documented.
 - [ ] No security issue, dead code, or un-scoped change was left in place.

@@ -15,6 +15,17 @@ New or changed logic, a bug, or error/boundary handling. Pure configuration,
 documentation, or static content with no behavioral effect does not need new
 behavioral tests. Existing tests can prove a behavior-preserving refactor.
 
+Honor explicit project restrictions on creating tests, including scripts that
+must not receive tests unless asked. Use the allowed syntax, schema, lint,
+existing-suite, or runtime checks and report their limits. Do not create a test
+file or permanent verification harness merely to satisfy this skill.
+
+Before adding a test, name the application requirement or realistic failure,
+the triggering input, the observable outcome, and the gap in existing coverage.
+If no meaningful failure would be missed without it, do not add it. Keep
+public-network comparisons and disposable diagnostics outside retained tests
+unless a maintained integration check is explicitly required.
+
 ## Steps
 
 ### 1. Discover the stack first
@@ -65,7 +76,9 @@ this skill owns the regression test. Do not postpone tests until code works.
 
 ### 4. Check completion
 
-- Every new/changed behavior has a test that failed before and passes after.
+- New/changed behavior has meaningful regression coverage with failure-before
+  and pass-after evidence, unless an explicit project restriction forbids new
+  tests. Report the allowed checks and remaining verification limits instead.
 - The full suite passes using the project's own command.
 - Bug fixes include a reproduction test.
 - No test was skipped or disabled; coverage did not decrease.
@@ -83,8 +96,10 @@ executed checks from source inspection. Keep logs short or link captured logs.
 
 ## Guardrails
 
-- Do not skip tests because code is simple, readable, or costly to test.
-- Do not add behavior without corresponding behavioral coverage.
+- Do not skip applicable tests because code is simple, readable, or costly to test.
+- Do not add behavior without corresponding behavioral coverage when new tests
+  are permitted. A project restriction is not permission to claim unverified
+  behavior is tested.
 - Never skip or disable a test just to make the suite pass.
 - Use this project's commands, not guessed defaults.
 - Do not test internal calls or dependency behavior instead of application
