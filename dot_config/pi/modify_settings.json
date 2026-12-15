@@ -43,8 +43,8 @@
     "reserveTokens": 16384,
     "keepRecentTokens": 20000
   },
-  "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-6.1-sol",
+  "defaultProvider": "anthropic",
+  "defaultModel": "claude-opus-5-5",
   "enabledModels": [
     "anthropic/claude-sonnet-5-5",
     "anthropic/claude-opus-5-5",
@@ -52,9 +52,7 @@
     "anthropic/claude-haiku-5-5",
     "openai-codex/gpt-6.1-sol",
     "openai-codex/gpt-6.1-terra",
-    "openai-codex/gpt-6-luna",
     "openai-codex/gpt-6-astra",
-    "github-copilot/kimi-k3",
     "github-copilot/claude-sonnet-5.5",
     "github-copilot/claude-opus-5.5",
     "github-copilot/claude-haiku-5.5",
